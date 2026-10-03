@@ -1,28 +1,36 @@
 # Mobile ready demo
 
-These shots are from my laptop. After Google Cloud is up I will take the same shots on the live URL (wide window, then Chrome DevTools at 375px) and replace them.
+These shots are the live site:
+
+https://cs351-ujas-goti-project1.storage.googleapis.com/index.html
+
+Desktop is Chrome on my laptop. Phone is Chrome on my phone, not DevTools.
 
 ## Wide screen
 
-Navbar is one row: Home, Shop, Account, Cart. Logo + name go home. Shop is three columns. Create account puts login/password on one row.
+Navbar is one row: Home, Shop, Account, Cart. Logo + name go home. Shop is three columns. Account is the sign-in form. Create account puts login/password on one row, then city / state / ZIP on one row.
 
-![Home desktop](home-desktop.png)
+![Home desktop](live-home-desktop.png)
 
-![Shop desktop](shop-desktop.png)
+![Shop desktop](live-shop-desktop.png)
 
-![Create account desktop](create-desktop.png)
+![Account desktop](live-account-desktop.png)
 
-## Phone (low resolution)
+![Create account desktop](live-create-desktop.png)
 
-Navbar collapses. The hamburger opens the links in a vertical list (`navbar-expand-lg` + `navbar-toggler` + `collapse`). Cards go to one column (`col-12`). Form fields go full width. Footer stacks.
+## Phone
 
-![Home mobile](home-mobile.png)
+Navbar collapses. The hamburger opens Home / Shop / Account / Cart in a vertical list (`navbar-expand-lg` + `navbar-toggler` + `collapse`). Cards go to one column (`col-12`). Form fields go full width. Footer stacks.
 
-![Shop mobile](shop-mobile.png)
+![Home mobile](live-home-mobile.png)
 
-![Account mobile](account-mobile.png)
+![Home menu open](live-home-menu-mobile.png)
 
-![Create account mobile](create-mobile.png)
+![Shop mobile](live-shop-mobile.png)
+
+![Account mobile](live-account-mobile.png)
+
+![Create account mobile](live-create-mobile.png)
 
 ## Bootstrap I actually used
 
