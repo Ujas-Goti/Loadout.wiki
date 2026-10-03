@@ -1,6 +1,6 @@
 # CreateAccount demo
 
-Video: (YouTube link after I record)
+Video: https://youtu.be/-9UpH5t6YkM
 
 The form is `src/views/CreateAccountView.jsx`. I set `noValidate` so my JS runs instead of the browser bubbles. Errors use Bootstrap `is-invalid` and `invalid-feedback`.
 
