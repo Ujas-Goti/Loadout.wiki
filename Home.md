@@ -2,7 +2,7 @@
 
 CS 351 Project 1 — Ujas Goti
 
-**Live site:** <a href="https://cs351-ujas-goti-project1.storage.googleapis.com/index.html" target="_blank" rel="noopener noreferrer">Live site</a>
+**Live site:** https://cs351-ujas-goti-project1.storage.googleapis.com/index.html#/
 
 **Code:** https://github.com/Ujas-Goti/Loadout
 
