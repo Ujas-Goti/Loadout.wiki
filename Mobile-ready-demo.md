@@ -1,83 +1,52 @@
 # Mobile ready demo
 
-The store is a Bootstrap 5 layout. I did not write a second mobile stylesheet from scratch. I used Bootstrap's grid, spacing utilities, and the responsive navbar, then added a small amount of custom CSS for the dark theme and the cart row.
+These shots are from my laptop. After Google Cloud is up I will take the same shots on the live URL (wide window, then Chrome DevTools at 375px) and replace them.
 
-**How I took these screenshots:** Chrome/Edge window at about **1440×900** for desktop, and **375×812** (iPhone-size) for mobile. You can repeat this with DevTools → Toggle device toolbar.
+## Wide screen
 
-## Desktop (large resolution)
+Navbar is one row: Home, Shop, Account, Cart. Logo + name go home. Shop is three columns. Create account puts login/password on one row.
 
-Home at 1440px. The navbar shows Home, Shop, Account, and Cart in one row. New arrivals uses four columns (`col-lg-3`).
+![Home desktop](home-desktop.png)
 
-![Home, desktop](home-desktop.png)
+![Shop desktop](shop-desktop.png)
 
-Shop at 1440px. Product cards sit in three columns (`col-lg-4`). Pagination sits under the grid.
+![Create account desktop](create-desktop.png)
 
-![Shop, desktop](shop-desktop.png)
+## Phone (low resolution)
 
-Create account at 1440px. The form uses `row` + `col-md-6` / `col-md-5` / `col-md-3` / `col-md-4` so login/password sit side by side and city/state/ZIP share one row.
+Navbar collapses. The hamburger opens the links in a vertical list (`navbar-expand-lg` + `navbar-toggler` + `collapse`). Cards go to one column (`col-12`). Form fields go full width. Footer stacks.
 
-![Create account, desktop](create-desktop.png)
+![Home mobile](home-mobile.png)
 
-## Mobile (low resolution)
+![Shop mobile](shop-mobile.png)
 
-Home at 375px. The navbar collapses. The hamburger (`navbar-toggler`) opens Home / Shop / Account / Cart as a vertical list. The hero copy and the Shop button stay readable. New arrivals stacks to one card per row (`col-12`).
+![Account mobile](account-mobile.png)
 
-![Home, mobile](home-mobile.png)
+![Create account mobile](create-mobile.png)
 
-Shop at 375px. One product card per row. The "← Home" link stays above the heading. Page buttons remain usable at the bottom of the list.
+## Bootstrap I actually used
 
-![Shop, mobile](shop-mobile.png)
+I did not pick a Bootstrap theme. I used the library for layout and the menu.
 
-Account and Create account at 375px. Inputs go full width. Labels stay above the fields. Footer links wrap instead of overflowing.
+**CSS**
 
-![Account, mobile](account-mobile.png)
+- `container`, `row`, `g-4`, `col-12 col-sm-6 col-lg-4` — 1 column on a phone, 2 on a tablet, 3 on a desktop
+- `navbar navbar-expand-lg navbar-dark` — links stay in a row from 992px up
+- `navbar-toggler` — the button on small screens
+- `collapse navbar-collapse` — the list that opens
+- `form-control`, `form-select`, `is-invalid`, `invalid-feedback`
+- `pagination` / `page-link`
+- `d-flex flex-column flex-md-row` on the footer
+- `table` for the list of 25 product name links
 
-![Create account, mobile](create-mobile.png)
+**JavaScript**
 
-## What Bootstrap is doing
+`main.jsx` imports `bootstrap/dist/js/bootstrap.bundle.min.js`. That file watches `data-bs-toggle="collapse"` and `data-bs-target="#mainNav"` on the hamburger. I did not write my own menu script. When you tap the button, Bootstrap adds/removes the `show` class on `#mainNav`.
 
-| Feature | Bootstrap piece | Why it matters here |
-| --- | --- | --- |
-| Page width | `container` | Centers content and adds padding on small screens |
-| Product grid | `row` + `col-12 col-sm-6 col-lg-4` (shop) and `col-lg-3` (new arrivals) | 1 column on phones, 2 on tablets, 3–4 on desktops |
-| Navbar | `navbar navbar-expand-lg navbar-dark` + `navbar-toggler` + `collapse` | Links sit in a row from `lg` (992px) up; below that they hide behind the menu button |
-| Forms | `form-control`, `form-select`, `form-label`, `is-invalid`, `invalid-feedback` | Inputs stretch to the column width; error text stays under the field |
-| Pagination | `pagination` / `page-link` | Shop pages stay tappable on a phone |
-| Footer | `d-flex flex-column flex-md-row` | Stacks on mobile, sits in a row on desktop |
+## CSS I wrote for small screens
 
-Bootstrap JS (`bootstrap.bundle.min.js` in `main.jsx`) runs the collapse for the hamburger. `data-bs-toggle="collapse"` and `data-bs-target="#mainNav"` are the only hooks I needed.
+In `src/css/store.css`:
 
-## Custom CSS I added for small screens
-
-In `src/styles/store.css`:
-
-```css
-@media (max-width: 991.98px) {
-  .navbar.site-nav .navbar-nav {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .navbar.site-nav .navbar-nav .nav-link {
-    width: 100%;
-    text-align: left;
-  }
-}
-
-@media (min-width: 768px) {
-  .cart-item {
-    grid-template-columns: 96px 1.4fr 140px 120px;
-  }
-}
-```
-
-Below 768px a cart line is a two-column grid (photo + details). From 768px up it becomes four columns (photo, details, quantity, price/remove) so the plus/minus buttons do not sit on top of the name.
-
-Hero type uses `clamp()` so the "Loadout" heading shrinks on a phone without a separate font-size breakpoint.
-
-## What I checked at the low resolution
-
-- Nav is not a horizontal row that overflows
-- Product images keep a square `aspect-ratio` and do not stretch the card
-- Form fields do not overflow the card
-- Back links (`← Home`, `← Back to shop`) stay visible so you are not stuck
-- Footer name and links wrap
+- under 992px, nav links are a column and full width
+- cart line is photo + text under 768px; four columns from 768px up so qty buttons do not sit on the name
+- `clamp()` on the big Loadout heading so it shrinks on a phone
