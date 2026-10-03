@@ -23,7 +23,7 @@ I used to clamp card text with `-webkit-line-clamp`. The checker called that a v
 
 Four warnings are left. They are not errors. The filled cyan buttons use the same color for background and border on purpose.
 
-![CSS](css-validator.png)
+![CSS](store-css-validator.png)
 
 ## CSS on the live site
 
