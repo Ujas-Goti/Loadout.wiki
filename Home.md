@@ -2,7 +2,7 @@
 
 CS 351 Project 1 — Ujas Goti
 
-**Live site:** (add the Google Cloud URL after I host it)
+**Live site:** [[text](https://cs351-ujas-goti-project1.storage.googleapis.com/index.html#/)](https://cs351-ujas-goti-project1.storage.googleapis.com/index.html#/)
 
 **Code:** https://github.com/Ujas-Goti/Loadout
 
