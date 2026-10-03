@@ -5,17 +5,17 @@ I used the W3C checkers (same engine as the W3Schools validators):
 - HTML: https://validator.w3.org/nu/
 - CSS: https://jigsaw.w3.org/css-validator/
 
-**I will paste the live Google Cloud URL into both validators after hosting and replace these screenshots.** The assignment wants the hosted page checked, not only the local files.
+I checked the hosted page:
 
-I did not dump Bootstrap’s CSS into the checker. I did not write that file.
+https://cs351-ujas-goti-project1.storage.googleapis.com/index.html
 
 ## HTML
 
-Local `index.html` had no errors after I took the `/>` off the void tags (Vite’s starter had those).
+The live `index.html` has no errors and no warnings. Earlier I had to take the `/>` off the void tags because Vite’s starter used those.
 
 ![HTML](html-validator.png)
 
-## CSS
+## CSS I wrote
 
 `src/css/store.css` validates as CSS3. No errors.
 
@@ -25,4 +25,8 @@ Four warnings are left. They are not errors. The filled cyan buttons use the sam
 
 ![CSS](css-validator.png)
 
-After deploy, extra CSS warnings are likely Bootstrap getting bundled into the same `.css` file. I will note that on this page when I swap the live screenshots.
+## CSS on the live site
+
+Vite puts Bootstrap and my CSS in one file (`assets/index-DGL-Y5lS.css`). Pasting the live URL into the CSS checker reports 2 parse errors and a lot of vendor-extension warnings (`-webkit-autofill`, `-webkit-any`, CSS variables). Those lines are Bootstrap. I did not write that file, so I am not treating those as my errors.
+
+![Live CSS](css-live-validator.png)
